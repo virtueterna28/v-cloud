@@ -56,9 +56,314 @@
         .animate-pulse-glow {
             animation: pulseGlow 6s infinite ease-in-out;
         }
+
+        /* Royal blue-and-gold theme, enabled by default on the page. */
+        body.royal-theme {
+            background-color: #06142e;
+            background-image: linear-gradient(135deg, #06142e 0%, #102e5b 48%, #a87512 100%);
+            background-attachment: fixed;
+            --royal-gold: #f4c95d;
+            --royal-blue: #173f76;
+            --royal-border: rgba(244, 201, 93, 0.38);
+        }
+        body.royal-theme > .fixed:first-child img {
+            opacity: 0.78;
+            filter: brightness(0.88) saturate(0.95);
+        }
+        body.royal-theme > .fixed:first-child > .absolute.inset-0 {
+            background: linear-gradient(135deg, rgba(4, 15, 39, 0.62), rgba(16, 46, 91, 0.42) 52%, rgba(112, 74, 9, 0.34));
+        }
+        .royal-texture {
+            opacity: 0;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 226, 143, 0.18), transparent 48%),
+                repeating-linear-gradient(45deg, rgba(244, 201, 93, 0.075) 0 1px, transparent 1px 34px),
+                repeating-linear-gradient(-45deg, rgba(244, 201, 93, 0.055) 0 1px, transparent 1px 34px);
+            background-size: auto, 48px 48px, 48px 48px;
+            background-position: 0 0, 0 0, 0 0;
+            mix-blend-mode: screen;
+        }
+        body.royal-theme .royal-texture {
+            opacity: 0.42;
+        }
+        body.royal-theme .royal-texture::before,
+        body.royal-theme .royal-texture::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            pointer-events: none;
+        }
+        body.royal-theme .royal-texture::before {
+            background:
+                radial-gradient(ellipse at 18% 18%, rgba(255, 220, 116, 0.22), transparent 32%),
+                radial-gradient(ellipse at 82% 76%, rgba(244, 201, 93, 0.18), transparent 34%),
+                linear-gradient(115deg, transparent 35%, rgba(255, 226, 143, 0.12) 48%, transparent 61%);
+            background-size: auto, auto, 220% 100%;
+            animation: royalLightSweep 14s ease-in-out infinite alternate;
+        }
+        body.royal-theme .royal-texture::after {
+            inset: 8%;
+            border: 1px solid rgba(244, 201, 93, 0.13);
+            border-radius: 48% 52% 42% 58%;
+            box-shadow: inset 0 0 90px rgba(244, 201, 93, 0.08), 0 0 70px rgba(244, 201, 93, 0.06);
+            transform: rotate(-12deg) scale(1.2);
+        }
+        @keyframes royalLightSweep {
+            from { background-position: 0 0, 0 0, 100% 0; }
+            to { background-position: 0 0, 0 0, 0 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .royal-texture { transition: none; }
+            body.royal-theme .royal-texture::before { animation: none; }
+        }
+        body.royal-theme > .fixed:first-child > .absolute.rounded-full {
+            background-color: rgba(244, 201, 93, 0.24);
+        }
+        body.royal-theme .glass-card {
+            background: linear-gradient(145deg, rgba(9, 27, 58, 0.94), rgba(23, 63, 118, 0.88) 60%, rgba(109, 77, 19, 0.76));
+            border-color: var(--royal-border);
+            box-shadow: 0 24px 70px rgba(1, 8, 24, 0.55), 0 0 30px rgba(244, 201, 93, 0.08);
+        }
+        body.royal-theme .glass-inner {
+            background: linear-gradient(120deg, rgba(19, 54, 100, 0.62), rgba(111, 79, 20, 0.28));
+            border-color: rgba(244, 201, 93, 0.22);
+        }
+        body.royal-theme .text-emerald-400,
+        body.royal-theme .text-emerald-300,
+        body.royal-theme .text-emerald-200,
+        body.royal-theme .text-teal-400 {
+            color: #f4c95d !important;
+        }
+        body.royal-theme .border-emerald-500\/20,
+        body.royal-theme .border-emerald-500\/30 {
+            border-color: rgba(244, 201, 93, 0.38) !important;
+        }
+        body.royal-theme .bg-emerald-500,
+        body.royal-theme .bg-emerald-600,
+        body.royal-theme button[type="submit"] {
+            background-image: linear-gradient(110deg, #173f76, #2863a5 54%, #d5a52c) !important;
+            color: #fff !important;
+            border-color: rgba(244, 201, 93, 0.48) !important;
+        }
+        body.royal-theme button:not([type="submit"]):not(#theme-toggle) {
+            border-color: rgba(244, 201, 93, 0.28);
+        }
+        body.royal-theme a:not([href]) {
+            color: #f4c95d;
+        }
+        body.royal-theme footer {
+            background: linear-gradient(90deg, rgba(5, 18, 43, 0.96), rgba(23, 63, 118, 0.92), rgba(84, 59, 14, 0.92));
+            border-color: rgba(244, 201, 93, 0.22);
+        }
+        body.royal-theme input {
+            border-color: rgba(244, 201, 93, 0.3);
+        }
+        body.royal-theme input:focus {
+            --tw-ring-color: #f4c95d;
+            border-color: #f4c95d;
+        }
+        body.royal-theme [role="tablist"] button {
+            border-color: rgba(244, 201, 93, 0.35);
+        }
+        body.royal-theme [role="tablist"] button[aria-selected="true"] {
+            background-image: linear-gradient(110deg, #173f76, #2863a5 54%, #d5a52c) !important;
+            color: #fff !important;
+            border-color: rgba(244, 201, 93, 0.58) !important;
+            box-shadow: 0 8px 24px rgba(2, 10, 28, 0.35), 0 0 18px rgba(244, 201, 93, 0.12);
+        }
+        body.royal-theme ::selection {
+            background: #f4c95d;
+            color: #102e5b;
+        }
+        body.royal-theme ::-webkit-scrollbar-track {
+            background: #081a37;
+        }
+        body.royal-theme ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#f4c95d, #b88721);
+            border: 1px solid #173f76;
+        }
+        #theme-toggle,
+        #royal-music-toggle {
+            color: #f4c95d;
+            border: 1px solid rgba(244, 201, 93, 0.5);
+            background: linear-gradient(135deg, rgba(23, 63, 118, 0.95), rgba(120, 83, 16, 0.9));
+            box-shadow: 0 6px 20px rgba(1, 8, 24, 0.35);
+        }
+        #theme-toggle:hover,
+        #royal-music-toggle:hover {
+            filter: brightness(1.18);
+            transform: translateY(-1px);
+        }
+        body:not(.royal-theme) #theme-toggle,
+        body:not(.royal-theme) #royal-music-toggle {
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        #royal-music-toggle[aria-pressed="true"] {
+            box-shadow: 0 0 0 2px rgba(244, 201, 93, 0.18), 0 0 22px rgba(244, 201, 93, 0.35);
+        }
+        #royal-music-icon { transition: transform 250ms ease; }
+        #royal-music-toggle[aria-pressed="true"] #royal-music-icon {
+            animation: musicNote 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes musicNote {
+            to { transform: translateY(-2px) rotate(12deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #royal-music-icon { animation: none !important; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            #royal-music-toggle { transition: transform 180ms ease, filter 180ms ease, box-shadow 250ms ease; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #theme-toggle { transition: transform 180ms ease, filter 180ms ease, background 250ms ease; }
+        }
+
+        /* Royal blue-and-gold interactions across every tab. */
+        body.royal-theme [role="tabpanel"]:not(.hidden) {
+            animation: royalPanelEnter 450ms ease both;
+        }
+        @keyframes royalPanelEnter {
+            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        body.royal-theme .glass-card,
+        body.royal-theme .glass-inner,
+        body.royal-theme [role="tablist"] button,
+        body.royal-theme main button:not(#theme-toggle) {
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 220ms ease;
+        }
+        body.royal-theme .glass-inner:hover {
+            transform: translateY(-2px);
+            border-color: rgba(244, 201, 93, 0.55);
+            box-shadow: 0 12px 28px rgba(1, 8, 24, 0.28), 0 0 18px rgba(244, 201, 93, 0.1);
+        }
+        body.royal-theme [role="tablist"] button:hover,
+        body.royal-theme main button:not(#theme-toggle):hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 10px 24px rgba(1, 8, 24, 0.35), 0 0 16px rgba(244, 201, 93, 0.14);
+        }
+        body.royal-theme button:focus-visible,
+        body.royal-theme a:focus-visible,
+        body.royal-theme input:focus-visible {
+            outline: 2px solid #f4c95d;
+            outline-offset: 3px;
+        }
+        body.royal-theme #theme-toggle-icon {
+            transition: transform 350ms ease;
+        }
+        body.royal-theme #theme-toggle:hover #theme-toggle-icon {
+            transform: rotate(-18deg) scale(1.18);
+        }
+        body.royal-theme .fixed:first-child > .absolute.rounded-full {
+            animation: royalGlow 7s ease-in-out infinite alternate;
+        }
+        @keyframes royalGlow {
+            from { opacity: 0.55; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1.08); }
+        }
+        /* Extra royal polish: metallic headings, glowing cards, and a crown-button sparkle. */
+        body.royal-theme main h1,
+        body.royal-theme main h2 {
+            background: linear-gradient(100deg, #fff4c2 0%, #f4c95d 42%, #fff9df 68%, #d5a52c 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: royalTextShine 7s linear infinite;
+        }
+        @keyframes royalTextShine {
+            to { background-position: 220% center; }
+        }
+        body.royal-theme .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 78px rgba(1, 8, 24, 0.62), 0 0 34px rgba(244, 201, 93, 0.16);
+        }
+        body.royal-theme .glass-inner {
+            position: relative;
+            overflow: hidden;
+        }
+        body.royal-theme .glass-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 244, 194, 0.08) 48%, transparent 72%);
+            transform: translateX(-120%);
+            transition: transform 700ms ease;
+        }
+        body.royal-theme .glass-inner:hover::after {
+            transform: translateX(120%);
+        }
+        body.royal-theme #theme-toggle {
+            position: relative;
+            overflow: hidden;
+        }
+        body.royal-theme #theme-toggle-icon {
+            animation: crownFloat 2.8s ease-in-out infinite;
+        }
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-3px) rotate(4deg); }
+        }
+        body.royal-theme #theme-toggle::after {
+            content: "";
+            position: absolute;
+            top: -60%;
+            left: -45%;
+            width: 35%;
+            height: 220%;
+            background: rgba(255, 249, 223, 0.2);
+            transform: rotate(28deg);
+            transition: left 500ms ease;
+            pointer-events: none;
+        }
+        body.royal-theme #theme-toggle:hover::after {
+            left: 120%;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.royal-theme *, body.royal-theme *::before, body.royal-theme *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        #loading-screen {
+            background: radial-gradient(circle at center, rgba(23, 63, 118, 0.98), rgba(4, 15, 39, 0.99) 70%);
+            transition: opacity 350ms ease, visibility 350ms ease;
+        }
+        #loading-screen.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #loading-spinner {
+            animation: loadingSpin 1s linear infinite;
+        }
+        @keyframes loadingSpin {
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #loading-screen, #loading-spinner { transition: none; animation: none; }
+        }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white antialiased">
+<body class="royal-theme bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white antialiased">
+
+    <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center text-center" role="status" aria-live="polite" aria-label="Memuat V-Cloud">
+        <div class="mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/50 bg-blue-950/70 text-amber-300 shadow-xl shadow-amber-500/10">
+            <i id="loading-spinner" class="fa-solid fa-crown text-3xl" aria-hidden="true"></i>
+        </div>
+        <p class="text-xl font-extrabold tracking-widest text-amber-200">V-CLOUD</p>
+        <p id="loading-message" class="mt-2 text-sm text-slate-200">Menyiapkan halaman...</p>
+        <div class="mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-white/10">
+            <div class="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-blue-400 to-amber-300"></div>
+        </div>
+    </div>
 
     <!-- Background Image with Overlay -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -67,6 +372,7 @@
              class="w-full h-full object-cover object-center scale-105 filter brightness-75 contrast-105 transition-transform duration-1000 ease-out"
              onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1920&q=80'">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-900/60"></div>
+        <div class="royal-texture absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         
         <!-- Ambient Decorative Glows -->
         <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-600/30 rounded-full blur-3xl animate-pulse-glow"></div>
@@ -74,11 +380,11 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 ease-out max-w-sm w-full bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-4 flex items-center space-x-3 pointer-events-none">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 ease-out max-w-sm w-full bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-4 flex items-center space-x-3 pointer-events-none">
         <div id="toast-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
         <div class="flex-1 min-w-0">
             <h4 id="toast-title" class="text-sm font-bold text-white truncate">Notifikasi</h4>
-            <p id="toast-message" class="text-xs text-slate-300 truncate">Pesan notifikasi...</p>
+            <p id="toast-message" class="text-xs text-slate-300">Pesan notifikasi...</p>
         </div>
     </div>
 
@@ -96,10 +402,27 @@
                 <span class="block text-[10px] font-semibold text-emerald-400 uppercase tracking-widest">Virtu Eterna</span>
             </div>
         </div>
-        <a href="https://web.virtueterna28.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-300 hover:text-emerald-400 transition flex items-center space-x-1 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-            <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
-            <span class="hidden sm:inline">Virtu Eterna</span>
-        </a>
+        <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
+                <button type="button" id="royal-music-toggle" onclick="toggleRoyalMusic()" aria-pressed="false" aria-label="Putar musik kerajaan" title="Musik mati saat halaman dibuka. Tekan untuk memutar." class="text-xs font-bold flex items-center gap-2 px-3 py-2 rounded-full transition">
+                    <i id="royal-music-icon" class="fa-solid fa-music" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Musik</span>
+                </button>
+                <label for="royal-volume" class="flex items-center gap-1.5 text-amber-200" title="Atur volume musik">
+                    <i class="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
+                    <span class="sr-only">Volume musik</span>
+                    <input id="royal-volume" type="range" min="0" max="100" value="100" aria-label="Volume musik" class="w-14 sm:w-20 accent-amber-300 cursor-pointer">
+                </label>
+            </div>
+            <button type="button" id="theme-toggle" onclick="toggleRoyalTheme()" aria-pressed="true" aria-label="Nonaktifkan Mode Mahkota" title="Mode Mahkota aktif — klik untuk mengganti tema" class="text-xs font-bold flex items-center gap-2 px-3 py-2 rounded-full transition">
+                <i id="theme-toggle-icon" class="fa-solid fa-crown"></i>
+                <span class="hidden sm:inline">Mode Mahkota</span>
+            </button>
+            <a href="https://web.virtueterna28.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-300 hover:text-emerald-400 transition flex items-center space-x-1 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
+                <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
+                <span class="hidden sm:inline">Virtu Eterna</span>
+            </a>
+        </div>
     </header>
 
     <!-- Main Content Container -->
@@ -110,6 +433,12 @@
             <button type="button" id="information-tab" role="tab" aria-selected="false" aria-controls="information-panel" onclick="showTab('information')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 text-slate-300 border border-white/10 hover:text-white hover:border-emerald-500/40 transition">Information</button>
             <button type="button" id="voting-tab" role="tab" aria-selected="false" aria-controls="voting-panel" onclick="showTab('voting')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 text-slate-300 border border-white/10 hover:text-white hover:border-emerald-500/40 transition">Voting</button>
         </div>
+
+        <button type="button" onclick="showDailyMotivation()" class="glass-inner rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-amber-100 hover:text-white transition flex items-center gap-2" aria-label="Tampilkan kutipan semangat hari ini">
+            <i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>
+            <span>Kutipan semangat hari ini</span>
+            <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+        </button>
 
         <section id="login-panel" role="tabpanel" aria-labelledby="login-tab" class="w-full flex justify-center">
         <div class="w-full max-w-xl glass-card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 transition-all duration-300 relative overflow-hidden">
@@ -202,7 +531,7 @@
             <div class="mt-8 pt-5 border-t border-white/10 text-center">
                 <p class="text-xs text-slate-400 flex items-center justify-center space-x-1.5">
                     <i class="fa-brands fa-google-drive text-emerald-400"></i>
-                    <span>Tersambung langsung ddengan cloud VETERNA 28</span>
+                    <span>Tersambung langsung dengan cloud VETERNA 28</span>
                 </p>
             </div>
         </div>
@@ -351,13 +680,217 @@
 
     <!-- Footer -->
     <footer class="relative z-10 w-full py-4 text-center text-xs text-slate-400 bg-slate-950/80 backdrop-blur-md border-t border-white/5">
+        <p class="mb-2 text-sm font-semibold text-amber-200" aria-live="off">
+            <i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>
+            <time id="realtime-clock">Memuat waktu...</time>
+        </p>
         <p>&copy; 2026 <span class="text-emerald-400 font-semibold">VETERNA 28</span> • SMA Ar-Rohmah Putra Malang. web by Abhipraya Damas.</p>
     </footer>
 
     <script>
         const QRIS_URL = 'https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/G401991409-0703A01-gma_branding-1790410333.png';
 
+        function updateRealtimeClock() {
+            const clock = document.getElementById('realtime-clock');
+            const now = new Date();
+            clock.dateTime = now.toISOString();
+            clock.textContent = new Intl.DateTimeFormat('id-ID', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            }).format(now);
+        }
+
+        updateRealtimeClock();
+        setInterval(updateRealtimeClock, 1000);
+
+        const DAILY_MOTIVATIONS = [
+            'Bersama kita kuat, satu angkatan melangkah hebat.',
+            'Berbeda peran, satu tujuan: menjaga solidaritas angkatan.',
+            'Saling menguatkan hari ini, sukses bersama esok hari.',
+            'Tak ada yang tertinggal saat kita berjalan bersama.',
+            'Solid dalam perjuangan, bangga dengan kebersamaan.',
+            'Satu angkatan, satu semangat, terus berprestasi.',
+            'Jaga persaudaraan, tebarkan kebaikan, raih cita-cita bersama.'
+        ];
+
+        function showDailyMotivation() {
+            const randomIndex = Math.floor(Math.random() * DAILY_MOTIVATIONS.length);
+            const quote = DAILY_MOTIVATIONS[randomIndex];
+            showToast('Semangat hari ini', quote, 'info');
+        }
+
+        let royalAudioContext = null;
+        let royalMasterGain = null;
+        let royalMusicTimer = null;
+        let royalMusicStep = 0;
+        const royalVolumeControl = document.getElementById('royal-volume');
+
+        try {
+            const savedVolume = localStorage.getItem('royalMusicVolume');
+            if (savedVolume !== null) royalVolumeControl.value = String(Math.max(0, Math.min(100, Number(savedVolume))));
+        } catch (error) {
+            // Keep the default volume if browser storage is unavailable.
+        }
+
+        royalVolumeControl.addEventListener('input', () => {
+            const volume = Number(royalVolumeControl.value) / 100;
+            if (royalMasterGain) royalMasterGain.gain.setTargetAtTime(volume, royalAudioContext.currentTime, 0.03);
+            try {
+                localStorage.setItem('royalMusicVolume', royalVolumeControl.value);
+            } catch (error) {
+                // Volume control still works for the current page session.
+            }
+        });
+
+        function playRoyalChord() {
+            if (!royalAudioContext || royalAudioContext.state !== 'running') return;
+
+            // Bright, upbeat major-key arpeggios for a short royal fanfare.
+            const progression = [
+                [293.66, 369.99, 440.00, 587.33], // D major
+                [220.00, 277.18, 329.63, 440.00], // A major
+                [246.94, 311.13, 369.99, 493.88], // B minor
+                [196.00, 246.94, 293.66, 392.00]  // G major
+            ];
+            const now = royalAudioContext.currentTime;
+            const notes = progression[royalMusicStep % progression.length];
+
+            notes.forEach((frequency, index) => {
+                const start = now + index * 0.32;
+                const tone = royalAudioContext.createOscillator();
+                const volume = royalAudioContext.createGain();
+                tone.type = index === notes.length - 1 ? 'sine' : 'triangle';
+                tone.frequency.value = frequency;
+                volume.gain.setValueAtTime(0.0001, start);
+                volume.gain.linearRampToValueAtTime(0.055, start + 0.04);
+                volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
+                tone.connect(volume);
+                volume.connect(royalMasterGain);
+                tone.start(start);
+                tone.stop(start + 0.5);
+            });
+
+            const bass = royalAudioContext.createOscillator();
+            const bassVolume = royalAudioContext.createGain();
+            bass.type = 'sine';
+            bass.frequency.value = notes[0] / 2;
+            bassVolume.gain.setValueAtTime(0.0001, now);
+            bassVolume.gain.linearRampToValueAtTime(0.07, now + 0.04);
+            bassVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+            bass.connect(bassVolume);
+            bassVolume.connect(royalMasterGain);
+            bass.start(now);
+            bass.stop(now + 0.82);
+            royalMusicStep++;
+        }
+
+        async function toggleRoyalMusic() {
+            const button = document.getElementById('royal-music-toggle');
+            const icon = document.getElementById('royal-music-icon');
+            const isPlaying = button.getAttribute('aria-pressed') === 'true';
+
+            if (isPlaying) {
+                clearInterval(royalMusicTimer);
+                royalMusicTimer = null;
+                if (royalAudioContext) await royalAudioContext.suspend();
+                button.setAttribute('aria-pressed', 'false');
+                button.setAttribute('aria-label', 'Putar musik kerajaan');
+                button.title = 'Putar musik kerajaan';
+                icon.className = 'fa-solid fa-music';
+                return;
+            }
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) throw new Error('Audio tidak didukung browser ini');
+                royalAudioContext = royalAudioContext || new AudioContextClass();
+                if (!royalMasterGain) {
+                    royalMasterGain = royalAudioContext.createGain();
+                    royalMasterGain.gain.value = Number(royalVolumeControl.value) / 100;
+                    royalMasterGain.connect(royalAudioContext.destination);
+                }
+                await royalAudioContext.resume();
+                playRoyalChord();
+                royalMusicTimer = setInterval(playRoyalChord, 1500);
+                button.setAttribute('aria-pressed', 'true');
+                button.setAttribute('aria-label', 'Jeda musik kerajaan');
+                button.title = 'Jeda musik kerajaan';
+                icon.className = 'fa-solid fa-music';
+            } catch (error) {
+                showToast('Musik tidak tersedia', 'Browser ini tidak mendukung pemutaran audio.', 'error');
+            }
+        }
+
+        let royalTextureFrame = null;
+        const royalTexture = document.querySelector('.royal-texture');
+        const royalReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function animateRoyalTexture(timestamp) {
+            if (!document.body.classList.contains('royal-theme') || royalReducedMotion.matches) {
+                royalTextureFrame = null;
+                return;
+            }
+
+            const cycle = (timestamp % 36000) / 36000;
+            const offset = cycle * 48;
+            const shimmer = 0.38 + Math.sin(timestamp / 4000) * 0.1;
+            royalTexture.style.backgroundPosition = `0 0, ${offset}px ${offset}px, ${-offset}px ${offset}px`;
+            royalTexture.style.opacity = String(shimmer);
+            royalTextureFrame = requestAnimationFrame(animateRoyalTexture);
+        }
+
+        function syncRoyalTextureAnimation() {
+            if (royalTextureFrame !== null) cancelAnimationFrame(royalTextureFrame);
+            royalTextureFrame = null;
+            royalTexture.style.removeProperty('background-position');
+            royalTexture.style.removeProperty('opacity');
+
+            if (!document.body.classList.contains('royal-theme')) return;
+            if (royalReducedMotion.matches) {
+                royalTexture.style.opacity = '0.42';
+                return;
+            }
+            royalTextureFrame = requestAnimationFrame(animateRoyalTexture);
+        }
+
+        royalReducedMotion.addEventListener('change', syncRoyalTextureAnimation);
+        syncRoyalTextureAnimation();
+
+        function toggleRoyalTheme() {
+            const enabled = document.body.classList.toggle('royal-theme');
+            const button = document.getElementById('theme-toggle');
+            button.setAttribute('aria-pressed', String(enabled));
+            button.setAttribute('aria-label', enabled ? 'Nonaktifkan Mode Mahkota' : 'Aktifkan Mode Mahkota');
+            button.title = enabled ? 'Mode Mahkota aktif — klik untuk mengganti tema' : 'Mode Mahkota nonaktif — klik untuk mengaktifkan';
+            syncRoyalTextureAnimation();
+        }
+
+        const loadingScreen = document.getElementById('loading-screen');
+        const loadingMessage = document.getElementById('loading-message');
+        const loadingStartedAt = performance.now();
+        let loadingHideTimer;
+
+        function hideLoadingScreen() {
+            loadingScreen.classList.add('is-hidden');
+        }
+
+        function showLoadingScreen(message, duration = 450) {
+            clearTimeout(loadingHideTimer);
+            loadingMessage.textContent = message;
+            loadingScreen.classList.remove('is-hidden');
+            loadingHideTimer = setTimeout(hideLoadingScreen, duration);
+        }
+
+        window.addEventListener('load', () => {
+            clearTimeout(loadingHideTimer);
+            const minimumDisplay = 700;
+            const remaining = Math.max(0, minimumDisplay - (performance.now() - loadingStartedAt));
+            loadingHideTimer = setTimeout(hideLoadingScreen, remaining);
+        }, { once: true });
+        loadingHideTimer = setTimeout(hideLoadingScreen, 4000);
+
         function showTab(tab) {
+            showLoadingScreen('Membuka menu...', 450);
             const tabs = ['login', 'finance', 'information', 'voting'];
             tabs.forEach(name => {
                 const selected = name === tab;
@@ -582,7 +1115,7 @@
             setTimeout(() => {
                 toast.classList.remove('translate-x-0', 'opacity-100');
                 toast.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
-            }, 3500);
+            }, 6000);
         }
     </script>
 </body>
