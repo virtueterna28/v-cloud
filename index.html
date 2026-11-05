@@ -1028,11 +1028,14 @@
             }
         }
 
+        let loginRedirectTimer = null;
+
         /**
          * Handles the login form submission
          */
         function handleLogin(event) {
             event.preventDefault();
+            clearTimeout(loginRedirectTimer);
 
             const usernameInput = document.getElementById('username').value.trim();
             const passwordInput = document.getElementById('password').value.trim();
@@ -1041,6 +1044,13 @@
             const loginBtn = document.getElementById('login-btn');
             const btnText = document.getElementById('btn-text');
             const btnIcon = document.getElementById('btn-icon');
+
+            // Restore the button before processing each new attempt.
+            loginBtn.disabled = false;
+            loginBtn.classList.remove('opacity-90', 'cursor-wait');
+            loginBtn.classList.add('hover:from-emerald-500', 'hover:to-teal-400');
+            btnText.textContent = 'Masuk ke V-Cloud';
+            btnIcon.className = 'fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform';
 
             // Hide previous errors
             errorElement.classList.add('hidden');
@@ -1054,15 +1064,15 @@
                 // SUCCESS STATE
                 showToast('Login Berhasil!', 'Mengarahkan ke tujuan akun...', 'success');
 
-                // UI loading state
-                loginBtn.disabled = true;
+                // Show the loading state without locking the button permanently.
+                loginBtn.disabled = false;
                 loginBtn.classList.remove('hover:from-emerald-500', 'hover:to-teal-400');
-                loginBtn.classList.add('opacity-90', 'cursor-wait');
+                loginBtn.classList.add('opacity-90');
                 btnText.textContent = 'Membuka Google Drive V-Cloud...';
                 btnIcon.className = 'fa-solid fa-circle-notch animate-spin text-sm';
 
-                // Short transition delay before redirecting to Google Drive
-                setTimeout(() => {
+                // Replace any pending redirect if the form is submitted again.
+                loginRedirectTimer = setTimeout(() => {
                     window.location.href = account.url;
                 }, 1500);
 
