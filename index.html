@@ -367,7 +367,7 @@
 
     <!-- Background Image with Overlay -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796031168/coban_talun_veterna-300kb.jpg" 
+        <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
              alt="Coban Talun Veterna" 
              class="w-full h-full object-cover object-center scale-105 filter brightness-75 contrast-105 transition-transform duration-1000 ease-out"
              onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1920&q=80'">
@@ -404,6 +404,7 @@
         </div>
         <div class="flex items-center gap-2">
             <div class="flex items-center gap-2">
+                <audio id="royal-audio" src="https://res.cloudinary.com/oce0lebd/video/upload/v1797127818/Sampai_Kau_Bisa_-_PSS_Sleman_-_DM_Chants.mp3" preload="none" loop></audio>
                 <button type="button" id="royal-music-toggle" onclick="toggleRoyalMusic()" aria-pressed="false" aria-label="Putar musik kerajaan" title="Musik mati saat halaman dibuka. Tekan untuk memutar." class="text-xs font-bold flex items-center gap-2 px-3 py-2 rounded-full transition">
                     <i id="royal-music-icon" class="fa-solid fa-music" aria-hidden="true"></i>
                     <span class="hidden sm:inline">Musik</span>
@@ -454,28 +455,9 @@
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">V-Cloud</h1>
                 <p class="text-xs sm:text-sm text-emerald-400 font-semibold tracking-wide uppercase mt-1">
-                    Portal Penyimpanan arsip Veterna
+                    Portal Penyimpanan Veterna
                 </p>
                 <p class="text-xs text-slate-400 mt-1 font-medium">SMA Ar-Rohmah Putra Malang</p>
-            </div>
-
-            <!-- Islamic Wisdom Banner (Al-Qur'an) -->
-            <div class="glass-inner rounded-2xl p-4 sm:p-5 mb-8 border border-emerald-500/20 space-y-3 relative">
-                <div class="flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-                    <i class="fa-solid fa-book-quran"></i>
-                    <span>Ukhuwah Persaudaraan Santri</span>
-                </div>
-                
-                <!-- Qur'an Ayat -->
-                <div>
-                    <p class="font-arabic text-base sm:text-lg text-emerald-200 text-right leading-loose tracking-wide" dir="rtl">
-                        إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ ۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ
-                    </p>
-                    <p class="text-xs text-slate-300 italic font-light mt-1.5 leading-relaxed">
-                        "Orang-orang beriman itu sesungguhnya bergandengan tangan dalam persaudaraan. Sebab itu damaikanlah (perbaikilah hubungan) antara kedua saudaramu dan bertakwalah kepada Allah, supaya kamu mendapat rahmat."
-                    </p>
-                    <p class="text-[11px] font-semibold text-emerald-400 mt-1 text-right">— QS. Al-Hujurat [49]: 10</p>
-                </div>
             </div>
 
             <!-- Login Form -->
@@ -556,35 +538,50 @@
                 <p class="text-sm text-emerald-300 font-semibold mt-2">Bayar kas, tepat waktu</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Periode</p><p class="mt-1 font-bold text-white"> - </p></div>
-                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pemasukan</p><p class="mt-1 font-bold text-emerald-300">Rp - </p></div>
-                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pengeluaran</p><p class="mt-1 font-bold text-rose-300">Rp - </p></div>
-                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Total saldo</p><p class="mt-1 font-bold text-white">Rp - </p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Periode</p><p id="finance-period" class="mt-1 font-bold text-white">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pemasukan</p><p id="finance-income" class="mt-1 font-bold text-emerald-300">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pengeluaran</p><p id="finance-expense" class="mt-1 font-bold text-rose-300">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Total saldo</p><p id="finance-balance" class="mt-1 font-bold text-white">Memuat...</p></div>
             </div>
+            <p id="finance-sync-status" class="mb-6 text-center text-xs text-slate-400" role="status" aria-live="polite">Menghubungkan ke spreadsheet...</p>
 
             <div class="mb-6">
-                <h2 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-table-list text-emerald-400 mr-2"></i>Data spreadsheet</h2>
-                <div class="rounded-2xl overflow-auto border border-white/10 bg-white">
-                    <iframe title="Spreadsheet laporan keuangan (hanya lihat)" src="https://docs.google.com/spreadsheets/d/1y0UjosGCU_7PEj0kncTJWpe39tY1UKdlZ0hPgzZ-9EQ/edit?usp=drivesdk" class="block w-full h-80 sm:h-96" scrolling="yes" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+                <h2 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-table-list text-emerald-400 mr-2"></i>Data kas angkatan veterna</h2>
+                <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden border border-white/10 bg-white">
+                    <iframe title="Spreadsheet laporan keuangan (hanya lihat)" src="https://docs.google.com/spreadsheets/d/1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5/edit?usp=drivesdk" class="block w-full h-[calc(20rem+3rem)] -translate-y-12 sm:h-[calc(24rem+3rem)]" scrolling="yes" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
                 </div>
                 <p class="text-xs text-slate-400 mt-2">Spreadsheet ditampilkan dalam mode publik hanya lihat.</p>
-                <a href="https://docs.google.com/spreadsheets/d/1y0UjosGCU_7PEj0kncTJWpe39tY1UKdlZ0hPgzZ-9EQ/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mt-4 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition">
+                <a href="https://docs.google.com/spreadsheets/d/1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mt-4 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka spreadsheet
                 </a>
             </div>
 
             <div class="glass-inner rounded-2xl p-5 text-center">
                 <h2 class="text-base font-bold text-white">Pembayaran kas melalui QRIS</h2>
-                <p class="text-xs text-slate-300 mt-1 mb-4">Pindai kode QR di bawah untuk membayar kas.</p>
-                <img src="https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png" alt="Kode QRIS pembayaran kas" class="w-56 max-w-full mx-auto rounded-xl bg-white p-2" loading="lazy">
-                <div class="flex flex-wrap justify-center gap-3 mt-4">
-                    <button type="button" onclick="downloadQRIS()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-download mr-2"></i>Unduh QRIS</button>
-                    <button type="button" onclick="shareQRIS()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-white/10 text-sm font-bold text-white transition"><i class="fa-solid fa-share-nodes mr-2"></i>Bagikan QRIS</button>
+                <p class="text-xs text-slate-300 mt-1 mb-4">Masukkan password untuk menampilkan QRIS pembayaran kas.</p>
+                <form id="qris-access-form" onsubmit="handleQRISAccess(event)" class="max-w-sm mx-auto space-y-3">
+                    <label for="qris-password" class="sr-only">Password QRIS</label>
+                    <div class="relative">
+                        <input type="password" id="qris-password" required autocomplete="off" placeholder="Masukkan password" class="w-full px-4 pr-12 py-3 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" onclick="toggleQRISPasswordVisibility()" class="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-200 transition" aria-label="Lihat password QRIS" title="Lihat password QRIS">
+                            <i id="qris-password-toggle-icon" class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p id="qris-error" class="hidden text-sm text-red-300" role="alert">Password tidak sesuai. Silakan coba lagi.</p>
+                    <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-lock-open mr-2"></i>Tampilkan QRIS</button>
+                </form>
+                <div id="qris-content" class="hidden mt-5" aria-live="polite">
+                    <p class="text-xs text-slate-300 mb-4">Pindai kode QR di bawah untuk membayar kas.</p>
+                    <img src="https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png" alt="Kode QRIS pembayaran kas" class="w-56 max-w-full mx-auto rounded-xl bg-white p-2" loading="lazy">
+                    <div class="flex flex-wrap justify-center gap-3 mt-4">
+                        <button type="button" onclick="downloadQRIS()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-download mr-2"></i>Unduh QRIS</button>
+                        <button type="button" onclick="shareQRIS()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-white/10 text-sm font-bold text-white transition"><i class="fa-solid fa-share-nodes mr-2"></i>Bagikan QRIS</button>
+                    </div>
+                    <p class="mt-4 text-xs text-amber-200/90 leading-relaxed">
+                        Setelah melakukan pembayaran kas QRIS, harap konfirmasi pembayaran dengan mengirimkan bukti transaksi ke bendahara angkatan.
+                    </p>
                 </div>
-                <p class="mt-4 text-xs text-amber-200/90 leading-relaxed">
-                    Setelah melakukan pembayaran kas QRIS, harap konfirmasi pembayaran dengan mengirimkan bukti transaksi ke bendahara angkatan.
-                </p>
             </div>
 
             <div class="mt-5 p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/30 text-center">
@@ -608,40 +605,8 @@
                 <p class="text-sm text-emerald-300 font-semibold mt-2">Agenda kegiatan angkatan</p>
             </div>
 
-            <!-- Programmer dapat mengisi nama kegiatan, deskripsi, hari/tanggal, tempat, dan waktu pada setiap kartu. -->
-            <div class="space-y-4">
-                <article class="glass-inner rounded-2xl p-5">
-                    <h2 class="text-base font-bold text-emerald-300 mb-3">Kegiatan 1</h2>
-                    <dl class="grid gap-3 text-sm sm:grid-cols-2">
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama kegiatan/acara</dt><dd class="mt-1 text-white">Peluncuran Website Veterna</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Hari/tanggal</dt><dd class="mt-1 text-white">senin, 28- Desember - 2026</dd></div>
-                        <div class="sm:col-span-2"><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Deskripsi</dt><dd class="mt-1 text-slate-200">Peluncuran website oleh Abhipraya Damas</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Tempat</dt><dd class="mt-1 text-white">Via Google Meet</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Waktu</dt><dd class="mt-1 text-white">09.00 -09.30</dd></div>
-                    </dl>
-                </article>
-                <article class="glass-inner rounded-2xl p-5">
-                    <h2 class="text-base font-bold text-emerald-300 mb-3">Kegiatan 2</h2>
-                    <dl class="grid gap-3 text-sm sm:grid-cols-2">
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama kegiatan/acara</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Hari/tanggal</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div class="sm:col-span-2"><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Deskripsi</dt><dd class="mt-1 text-slate-200">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Tempat</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Waktu</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                    </dl>
-                </article>
-                <article class="glass-inner rounded-2xl p-5">
-                    <h2 class="text-base font-bold text-emerald-300 mb-3">Kegiatan 3</h2>
-                    <dl class="grid gap-3 text-sm sm:grid-cols-2">
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama kegiatan/acara</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Hari/tanggal</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div class="sm:col-span-2"><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Deskripsi</dt><dd class="mt-1 text-slate-200">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Tempat</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                        <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Waktu</dt><dd class="mt-1 text-white">Belum diisi</dd></div>
-                    </dl>
-                </article>
-            </div>
-
+            <p id="event-sync-status" class="mb-4 text-center text-xs text-slate-400" role="status" aria-live="polite">Memuat agenda dari spreadsheet...</p>
+            <div id="event-list" class="space-y-4"></div>
             <blockquote class="mt-5 glass-inner rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
                 <p class="font-semibold text-emerald-300 mb-1">Referensi hadis</p>
                 <p>“Perumpamaan orang-orang mukmin dalam hal saling mencintai, menyayangi, dan mengasihi adalah seperti satu tubuh.”</p>
@@ -698,7 +663,150 @@
     </footer>
 
     <script>
-        const QRIS_URL = 'https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/G401991409-0703A01-gma_branding-1790410333.png';
+        const QRIS_URL = 'https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png';
+        const FINANCE_SHEET_ID = '1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5';
+        const EVENT_SHEET_ID = '1BrU7UUIxEi5lJgCA-MmWsOql29bB5aB1cD43AjvBkB4';
+
+        function loadEventAgenda() {
+            const callbackName = 'receiveEventAgendaData';
+            const script = document.createElement('script');
+            const status = document.getElementById('event-sync-status');
+            const eventList = document.getElementById('event-list');
+            let timeout;
+
+            window[callbackName] = response => {
+                clearTimeout(timeout);
+                script.remove();
+
+                if (!response || response.status !== 'ok' || !response.table) {
+                    status.textContent = 'Agenda tidak dapat dibaca. Pastikan spreadsheet dapat dilihat oleh pengunjung.';
+                    return;
+                }
+
+                const columns = response.table.cols || [];
+                const rows = response.table.rows || [];
+                const fields = [
+                    { key: 'name', label: 'Nama kegiatan/acara', match: /nama|kegiatan|acara|event|judul/i },
+                    { key: 'date', label: 'Hari/tanggal', match: /hari|tanggal|date/i },
+                    { key: 'description', label: 'Deskripsi', match: /deskripsi|keterangan|description/i },
+                    { key: 'place', label: 'Tempat', match: /tempat|lokasi|place/i },
+                    { key: 'time', label: 'Waktu', match: /waktu|jam|time/i }
+                ];
+                const indexes = Object.fromEntries(fields.map((field, index) => {
+                    const found = columns.findIndex(column => field.match.test(column.label || column.id || ''));
+                    return [field.key, found >= 0 ? found : index];
+                }));
+
+                const events = rows.map(row => fields.reduce((event, field) => {
+                    const cell = row.c && row.c[indexes[field.key]];
+                    event[field.key] = cell ? String(cell.f ?? cell.v ?? '').trim() : '';
+                    return event;
+                }, {})).filter(event => Object.values(event).some(Boolean));
+
+                eventList.replaceChildren();
+                if (!events.length) {
+                    status.textContent = 'Belum ada data acara pada spreadsheet.';
+                    return;
+                }
+
+                events.forEach((event, index) => {
+                    const article = document.createElement('article');
+                    article.className = 'glass-inner rounded-2xl p-5';
+                    const heading = document.createElement('h2');
+                    heading.className = 'text-base font-bold text-emerald-300 mb-3';
+                    heading.textContent = event.name || `Kegiatan ${index + 1}`;
+                    const details = document.createElement('dl');
+                    details.className = 'grid gap-3 text-sm sm:grid-cols-2';
+
+                    fields.filter(field => field.key !== 'name' && event[field.key]).forEach(field => {
+                        const item = document.createElement('div');
+                        if (field.key === 'description') item.className = 'sm:col-span-2';
+                        const term = document.createElement('dt');
+                        term.className = 'text-xs font-semibold uppercase tracking-wide text-slate-400';
+                        term.textContent = field.label;
+                        const value = document.createElement('dd');
+                        value.className = field.key === 'description' ? 'mt-1 text-slate-200' : 'mt-1 text-white';
+                        value.textContent = event[field.key];
+                        item.append(term, value);
+                        details.appendChild(item);
+                    });
+
+                    article.append(heading, details);
+                    eventList.appendChild(article);
+                });
+                status.textContent = `Agenda dimuat dari spreadsheet (${events.length} kegiatan).`;
+            };
+
+            timeout = setTimeout(() => {
+                script.remove();
+                status.textContent = 'Spreadsheet agenda belum dapat diakses. Periksa izin berbagi spreadsheet.';
+                delete window[callbackName];
+            }, 10000);
+            script.onerror = () => {
+                clearTimeout(timeout);
+                status.textContent = 'Gagal menghubungkan ke spreadsheet agenda.';
+                delete window[callbackName];
+            };
+            script.src = `https://docs.google.com/spreadsheets/d/${EVENT_SHEET_ID}/gviz/tq?range=A1:Z100&headers=1&tqx=out:json;responseHandler:${callbackName}`;
+            document.head.appendChild(script);
+        }
+
+        loadEventAgenda();
+
+        function loadFinanceSummary() {
+            const callbackName = 'receiveFinanceSheetData';
+            const script = document.createElement('script');
+            const status = document.getElementById('finance-sync-status');
+            let timeout;
+
+            window[callbackName] = response => {
+                clearTimeout(timeout);
+                script.remove();
+
+                if (!response || response.status !== 'ok' || !response.table) {
+                    status.textContent = 'Data tidak dapat dibaca. Periksa izin akses spreadsheet.';
+                    return;
+                }
+
+                const rows = response.table.rows || [];
+                const summaryFields = [
+                    { row: 0, outputId: 'finance-period', currency: false },
+                    { row: 1, outputId: 'finance-income', currency: true },
+                    { row: 2, outputId: 'finance-expense', currency: true },
+                    { row: 3, outputId: 'finance-balance', currency: true }
+                ];
+                let loadedCount = 0;
+
+                summaryFields.forEach(({ row, outputId, currency }) => {
+                    const cell = rows[row] && rows[row].c && rows[row].c[1];
+                    const result = cell ? (cell.f ?? cell.v) : undefined;
+                    if (result === undefined || result === null || result === '') return;
+
+                    const output = document.getElementById(outputId);
+                    const value = String(result).trim();
+                    output.textContent = currency && !/^rp\b/i.test(value) ? `Rp ${value}` : value;
+                    loadedCount++;
+                });
+                status.textContent = loadedCount === summaryFields.length
+                    ? 'Ringkasan dimuat dari spreadsheet.'
+                    : 'Sebagian data ringkasan belum tersedia. Periksa isi sel B22:B25 dan izin akses spreadsheet.';
+            };
+
+            timeout = setTimeout(() => {
+                script.remove();
+                status.textContent = 'Spreadsheet belum dapat diakses. Pastikan akses berbagi diatur agar pengunjung dapat melihatnya.';
+                delete window[callbackName];
+            }, 10000);
+            script.onerror = () => {
+                clearTimeout(timeout);
+                status.textContent = 'Gagal menghubungkan ke spreadsheet. Periksa izin akses dan koneksi.';
+                delete window[callbackName];
+            };
+            script.src = `https://docs.google.com/spreadsheets/d/${FINANCE_SHEET_ID}/gviz/tq?range=A22:B25&headers=0&tqx=out:json;responseHandler:${callbackName}`;
+            document.head.appendChild(script);
+        }
+
+        loadFinanceSummary();
 
         function updateRealtimeClock() {
             const clock = document.getElementById('realtime-clock');
@@ -729,10 +837,7 @@
             showToast('Semangat hari ini', quote, 'info');
         }
 
-        let royalAudioContext = null;
-        let royalMasterGain = null;
-        let royalMusicTimer = null;
-        let royalMusicStep = 0;
+        const royalAudio = document.getElementById('royal-audio');
         const royalVolumeControl = document.getElementById('royal-volume');
 
         try {
@@ -741,10 +846,10 @@
         } catch (error) {
             // Keep the default volume if browser storage is unavailable.
         }
+        royalAudio.volume = Number(royalVolumeControl.value) / 100;
 
         royalVolumeControl.addEventListener('input', () => {
-            const volume = Number(royalVolumeControl.value) / 100;
-            if (royalMasterGain) royalMasterGain.gain.setTargetAtTime(volume, royalAudioContext.currentTime, 0.03);
+            royalAudio.volume = Number(royalVolumeControl.value) / 100;
             try {
                 localStorage.setItem('royalMusicVolume', royalVolumeControl.value);
             } catch (error) {
@@ -752,57 +857,13 @@
             }
         });
 
-        function playRoyalChord() {
-            if (!royalAudioContext || royalAudioContext.state !== 'running') return;
-
-            // Bright, upbeat major-key arpeggios for a short royal fanfare.
-            const progression = [
-                [293.66, 369.99, 440.00, 587.33], // D major
-                [220.00, 277.18, 329.63, 440.00], // A major
-                [246.94, 311.13, 369.99, 493.88], // B minor
-                [196.00, 246.94, 293.66, 392.00]  // G major
-            ];
-            const now = royalAudioContext.currentTime;
-            const notes = progression[royalMusicStep % progression.length];
-
-            notes.forEach((frequency, index) => {
-                const start = now + index * 0.32;
-                const tone = royalAudioContext.createOscillator();
-                const volume = royalAudioContext.createGain();
-                tone.type = index === notes.length - 1 ? 'sine' : 'triangle';
-                tone.frequency.value = frequency;
-                volume.gain.setValueAtTime(0.0001, start);
-                volume.gain.linearRampToValueAtTime(0.055, start + 0.04);
-                volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
-                tone.connect(volume);
-                volume.connect(royalMasterGain);
-                tone.start(start);
-                tone.stop(start + 0.5);
-            });
-
-            const bass = royalAudioContext.createOscillator();
-            const bassVolume = royalAudioContext.createGain();
-            bass.type = 'sine';
-            bass.frequency.value = notes[0] / 2;
-            bassVolume.gain.setValueAtTime(0.0001, now);
-            bassVolume.gain.linearRampToValueAtTime(0.07, now + 0.04);
-            bassVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
-            bass.connect(bassVolume);
-            bassVolume.connect(royalMasterGain);
-            bass.start(now);
-            bass.stop(now + 0.82);
-            royalMusicStep++;
-        }
-
         async function toggleRoyalMusic() {
             const button = document.getElementById('royal-music-toggle');
             const icon = document.getElementById('royal-music-icon');
             const isPlaying = button.getAttribute('aria-pressed') === 'true';
 
             if (isPlaying) {
-                clearInterval(royalMusicTimer);
-                royalMusicTimer = null;
-                if (royalAudioContext) await royalAudioContext.suspend();
+                royalAudio.pause();
                 button.setAttribute('aria-pressed', 'false');
                 button.setAttribute('aria-label', 'Putar musik kerajaan');
                 button.title = 'Putar musik kerajaan';
@@ -811,23 +872,13 @@
             }
 
             try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) throw new Error('Audio tidak didukung browser ini');
-                royalAudioContext = royalAudioContext || new AudioContextClass();
-                if (!royalMasterGain) {
-                    royalMasterGain = royalAudioContext.createGain();
-                    royalMasterGain.gain.value = Number(royalVolumeControl.value) / 100;
-                    royalMasterGain.connect(royalAudioContext.destination);
-                }
-                await royalAudioContext.resume();
-                playRoyalChord();
-                royalMusicTimer = setInterval(playRoyalChord, 1500);
+                await royalAudio.play();
                 button.setAttribute('aria-pressed', 'true');
                 button.setAttribute('aria-label', 'Jeda musik kerajaan');
                 button.title = 'Jeda musik kerajaan';
                 icon.className = 'fa-solid fa-music';
             } catch (error) {
-                showToast('Musik tidak tersedia', 'Browser ini tidak mendukung pemutaran audio.', 'error');
+                showToast('Musik tidak tersedia', 'Audio tidak dapat diputar. Silakan coba lagi.', 'error');
             }
         }
 
@@ -936,6 +987,31 @@
                 link.classList.add('hidden');
                 error.classList.remove('hidden');
             }
+        }
+
+        function toggleQRISPasswordVisibility() {
+            const passwordInput = document.getElementById('qris-password');
+            const toggleIcon = document.getElementById('qris-password-toggle-icon');
+            const showPassword = passwordInput.type === 'password';
+
+            passwordInput.type = showPassword ? 'text' : 'password';
+            toggleIcon.className = showPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
+        function handleQRISAccess(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('qris-password');
+            const error = document.getElementById('qris-error');
+
+            if (passwordInput.value === 'omarnejad') {
+                error.classList.add('hidden');
+                document.getElementById('qris-access-form').classList.add('hidden');
+                document.getElementById('qris-content').classList.remove('hidden');
+                return;
+            }
+
+            error.classList.remove('hidden');
+            passwordInput.select();
         }
 
         async function downloadQRIS() {
