@@ -388,6 +388,25 @@
         </div>
     </div>
 
+    <button type="button" onclick="openHelpVideo()" class="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-gradient-to-r from-blue-900 to-amber-700 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-slate-950/40 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" aria-haspopup="dialog" aria-controls="help-video-modal">
+        <i class="fa-solid fa-circle-question text-amber-200" aria-hidden="true"></i>
+        <span>Bantuan</span>
+    </button>
+
+    <div id="help-video-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="help-video-title" onclick="if (event.target === this) closeHelpVideo()">
+        <div class="glass-card w-full max-w-3xl rounded-2xl p-4 sm:p-6">
+            <div class="mb-4 flex items-center justify-between gap-4">
+                <h2 id="help-video-title" class="text-lg font-bold text-amber-200">Video Bantuan</h2>
+                <button type="button" onclick="closeHelpVideo()" class="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/10" aria-label="Tutup video bantuan">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="aspect-video overflow-hidden rounded-xl bg-black">
+                <iframe id="help-video-frame" class="h-full w-full" title="Video bantuan V-Cloud" src="" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- Header Section -->
     <header class="relative z-10 w-full py-4 px-6 max-w-7xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -573,7 +592,7 @@
                 </form>
                 <div id="qris-content" class="hidden mt-5" aria-live="polite">
                     <p class="text-xs text-slate-300 mb-4">Pindai kode QR di bawah untuk membayar kas.</p>
-                    <img src="https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png" alt="Kode QRIS pembayaran kas" class="w-56 max-w-full mx-auto rounded-xl bg-white p-2" loading="lazy">
+                    <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1797837218/qris_bendahara_veterna.jpg" alt="Kode QRIS pembayaran kas" class="w-56 max-w-full mx-auto rounded-xl bg-white p-2" loading="lazy">
                     <div class="flex flex-wrap justify-center gap-3 mt-4">
                         <button type="button" onclick="downloadQRIS()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-download mr-2"></i>Unduh QRIS</button>
                         <button type="button" onclick="shareQRIS()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-white/10 text-sm font-bold text-white transition"><i class="fa-solid fa-share-nodes mr-2"></i>Bagikan QRIS</button>
@@ -663,7 +682,7 @@
     </footer>
 
     <script>
-        const QRIS_URL = 'https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png';
+        const QRIS_URL = 'https://res.cloudinary.com/oce0lebd/image/upload/v1797837218/qris_bendahara_veterna.jpg';
         const FINANCE_SHEET_ID = '1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5';
         const EVENT_SHEET_ID = '1BrU7UUIxEi5lJgCA-MmWsOql29bB5aB1cD43AjvBkB4';
 
@@ -949,6 +968,30 @@
             loadingHideTimer = setTimeout(hideLoadingScreen, remaining);
         }, { once: true });
         loadingHideTimer = setTimeout(hideLoadingScreen, 4000);
+
+        function openHelpVideo() {
+            const modal = document.getElementById('help-video-modal');
+            const frame = document.getElementById('help-video-frame');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            frame.src = 'https://www.youtube.com/embed/jjAF5SUvo-4?autoplay=1&rel=0';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeHelpVideo() {
+            const modal = document.getElementById('help-video-modal');
+            const frame = document.getElementById('help-video-frame');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            frame.src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !document.getElementById('help-video-modal').classList.contains('hidden')) {
+                closeHelpVideo();
+            }
+        });
 
         function showTab(tab) {
             showLoadingScreen('Membuka menu...', 450);
